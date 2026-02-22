@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Login</title>
+    <link rel="stylesheet" href="/css/auth.css" />
+  </head>
+
+  <body class="auth-page">
+    <div class="auth-wrapper">
+      <div class="auth-card">
+        <h2>Welcome Back 👋</h2>
+        <p class="subtitle">Login to manage your hiring links</p>
+
+        <!-- ✅ Added id="loginForm" -->
+        <form id="loginForm" action="/login" method="POST">
+          <div class="input-group">
+            <label>Email</label>
+            <input type="email" name="email" required />
+          </div>
+
+          <div class="input-group">
+            <label>Password</label>
+            <input type="password" name="password" required />
+          </div>
+
+          <button type="submit" class="primary-btn">Login</button>
+        </form>
+
+        <p class="bottom-text">
+          Don’t have an account? <a href="/signup.html">Signup</a>
+        </p>
+      </div>
+    </div>
+
+    <script src="/js/theme.js"></script>
+    <script>
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const recruiter = JSON.parse(localStorage.getItem("recruiter"));
+
+          if (!recruiter) {
+            alert("No account found. Please sign up.");
+            return;
+          }
+
+          // Optional: you can check email/password here
+          const email = this.email.value;
+          const password = this.password.value; // Note: password is just stored in localStorage
+
+          if (email !== recruiter.email || password !== recruiter.password) {
+            alert("Invalid credentials.");
+            return;
+          }
+
+          // ✅ Redirect to dashboard
+          window.location.href = "/Recruiter/dashboard.html";
+        });
+    </script>
+  </body>
+</html>

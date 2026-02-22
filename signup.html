@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Recruiter Signup</title>
+    <link rel="stylesheet" href="/css/auth.css" />
+  </head>
+
+  <body class="auth-page">
+    <div class="auth-wrapper">
+      <div class="auth-card">
+        <h2>Create Recruiter Account</h2>
+        <p class="subtitle">Start hiring smarter today 🚀</p>
+
+        <!-- ✅ Add id="signupForm" -->
+        <form id="signupForm" action="/signup" method="POST">
+          <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" name="name" required />
+          </div>
+
+          <div class="input-group">
+            <label>Email</label>
+            <input type="email" name="email" required />
+          </div>
+
+          <div class="input-group">
+            <label>Password</label>
+            <input type="password" name="password" required />
+          </div>
+
+          <div class="input-group">
+            <label>Company Name</label>
+            <input type="text" name="companyName" required />
+          </div>
+
+          <button type="submit" class="primary-btn">Create Account</button>
+        </form>
+
+        <p class="bottom-text">
+          Already have an account? <a href="/login.html">Login</a>
+        </p>
+      </div>
+    </div>
+
+    <script src="/js/theme.js"></script>
+    <script>
+      // ✅ This now works because form has correct id
+      document
+        .getElementById("signupForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const recruiter = {
+            name: this.name.value,
+            email: this.email.value,
+            password: this.password.value, // ✅ Store password
+            company: this.companyName.value,
+          };
+
+          localStorage.setItem("recruiter", JSON.stringify(recruiter));
+
+          // Redirect to dashboard
+          window.location.href = "/Recruiter/dashboard.html";
+        });
+    </script>
+  </body>
+</html>

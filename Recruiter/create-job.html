@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Create Job | dmless</title>
+
+    <style>
+      :root {
+        --bg: #0f172a;
+        --card: #020617;
+        --text: #e5e7eb;
+        --muted: #94a3b8;
+        --gradient: linear-gradient(135deg, #6366f1, #06b6d4);
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 40px auto;
+      }
+
+      .card {
+        background: var(--card);
+        padding: 30px;
+        border-radius: 16px;
+      }
+
+      h1 {
+        margin-bottom: 10px;
+      }
+
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 12px;
+        margin-top: 6px;
+        margin-bottom: 16px;
+        border-radius: 10px;
+        border: none;
+        background: #020617;
+        color: white;
+      }
+
+      button {
+        padding: 14px 24px;
+        border: none;
+        border-radius: 12px;
+        background: var(--gradient);
+        color: white;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      .mcq {
+        margin-bottom: 20px;
+        padding: 16px;
+        border-radius: 12px;
+        background: #020617;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="card">
+        <h1>Create Hiring Link</h1>
+
+        <input id="role" placeholder="Job Role" />
+        <textarea id="desc" placeholder="Job Description"></textarea>
+
+        <div id="mcqs"></div>
+
+        <button onclick="createJob()">Create Hiring Link</button>
+      </div>
+    </div>
+
+    <script>
+      const mcqsDiv = document.getElementById("mcqs");
+
+      for (let i = 1; i <= 5; i++) {
+        mcqsDiv.innerHTML += `
+  <div class="mcq">
+    <input placeholder="Question ${i}" id="q${i}" />
+    <input placeholder="Option A" id="q${i}a" />
+    <input placeholder="Option B" id="q${i}b" />
+    <input placeholder="Option C" id="q${i}c" />
+    <input placeholder="Option D" id="q${i}d" />
+    <select id="q${i}correct">
+      <option value="">Correct Option</option>
+      <option value="0">A</option>
+      <option value="1">B</option>
+      <option value="2">C</option>
+      <option value="3">D</option>
+    </select>
+  </div>`;
+      }
+
+      function createJob() {
+        const jobs = JSON.parse(localStorage.getItem("jobs")) || [];
+        const id = "job_" + Date.now();
+
+        const questions = [];
+        for (let i = 1; i <= 5; i++) {
+          questions.push({
+            question: document.getElementById(`q${i}`).value,
+            options: [
+              document.getElementById(`q${i}a`).value,
+              document.getElementById(`q${i}b`).value,
+              document.getElementById(`q${i}c`).value,
+              document.getElementById(`q${i}d`).value,
+            ],
+            correct: document.getElementById(`q${i}correct`).value,
+          });
+        }
+
+        jobs.push({
+          id,
+          role: role.value,
+          description: desc.value,
+          applied: 0,
+          knocked: 0,
+          shortlisted: 0,
+          questions,
+        });
+
+        localStorage.setItem("jobs", JSON.stringify(jobs));
+        window.location.href = "dashboard.html";
+      }
+    </script>
+  </body>
+</html>
